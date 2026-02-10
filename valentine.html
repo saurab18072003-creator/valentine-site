@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine ❤️</title>
+
+<style>
+body{
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    margin:0;
+    overflow:hidden;
+    font-family:Arial;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    0%{ transform: translateY(0) scale(1); opacity:1; }
+    100%{ transform: translateY(-110vh) scale(1.5); opacity:0; }
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    position:absolute;
+}
+
+#yes{
+    background:#28a745;
+    left:45%;
+    top:60%;
+}
+
+#no{
+    background:#dc3545;
+    left:55%;
+    top:60%;
+}
+
+#response{
+    margin-top:20px;
+    font-size:26px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Mujhe ye sab cringe lagta hai but i don't know why I am doing this..,if you dont mind me asking.. Will you be my Valentine? ❤️</h1>
+    <div id="response"></div>
+</div>
+
+<button id="yes">Yes 💖</button>
+<button id="no">No 😢</button>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+let chaseCount = 0;
+
+// Move NO button away from cursor
+document.addEventListener("mousemove", (e) => {
+    if(noBtn.style.display === "none") return;
+
+    const rect = noBtn.getBoundingClientRect();
+    const distX = Math.abs(e.clientX - rect.left);
+    const distY = Math.abs(e.clientY - rect.top);
+
+    if(distX < 100 && distY < 100){
+        chaseCount++;
+
+        const newX = Math.random() * (window.innerWidth - 100);
+        const newY = Math.random() * (window.innerHeight - 50);
+
+        noBtn.style.left = newX + "px";
+        noBtn.style.top = newY + "px";
+
+        if(chaseCount > 6){
+            noBtn.style.display = "none";
+        }
+    }
+});
+
+// YES click — hide both buttons
+yesBtn.onclick = () => {
+    document.getElementById("response").innerHTML = "See tu no pr toh click nahi kar payi hogi,pr agr tera answer no hai toh drop me a text and JE T'AIME ❤️ ";
+
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+};
+
+// Floating hearts
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3 + Math.random()*3) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
